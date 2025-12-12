@@ -1,0 +1,61 @@
+<div class="p-6 font-[Sora]">
+  <!-- Conteneur avec hauteur limitée et scroll vertical -->
+  <div class="max-h-[400px] overflow-y-auto border border-gray-300 rounded-lg">
+    <table class="w-full border-collapse">
+      <thead class="sticky top-0 bg-black text-white z-10">
+        <tr>
+          <th class="border border-gray-200 px-4 py-2">ID</th>
+          <th class="border border-gray-200 px-4 py-2">Date</th>
+          <th class="border border-gray-200 px-4 py-2">Heure</th>
+          <th class="border border-gray-200 px-4 py-2">Type de courrier</th>
+          <th class="border border-gray-200 px-4 py-2">Destinataire</th>
+          <th class="border border-gray-200 px-4 py-2">Type d'observation</th>
+          <th class="border border-gray-200 px-4 py-2">Etat du courrier</th>
+          <th class="border border-gray-200 px-4 py-2">Etat d'archive</th>
+          <th class="border border-gray-200 px-4 py-2">Agent responsable</th>
+        </tr>
+      </thead>
+
+      <tbody class="bg-white">
+        <tr *ngFor="let t of traitements()">
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.idcourrier }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.datecourrier }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.heurecourrier }}</td>
+
+          <!-- TYPE COURRIER -->
+          <td class="border border-gray-200 px-4 py-2 justify-items-center">
+            <div class="px-4 py-2 rounded-full bg-gray-100 text-gray-600">
+              {{ t.courrier.typecourrier }}
+            </div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.typedestinataire }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.typeobservation }}</td>
+
+          <!-- ETAT COURRIER -->
+          <td class="border border-gray-200 px-4 py-2 justify-items-center">
+            <div
+              class="px-4 py-2 rounded-full"
+              [ngClass]="{
+                'bg-blue-100 text-blue-600': t.courrier.etatcourrier === 'En cours',
+                'bg-green-100 text-green-600': t.courrier.etatcourrier === 'Terminé'
+              }"
+            >
+              {{ t.courrier.etatcourrier }}
+            </div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2 justify-items-center">
+            <div class="px-4 py-2 rounded-full bg-purple-100 text-purple-600">
+              Archivé
+            </div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2">
+            {{ t.compte.nom }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,247 @@
+<div class="p-6 font-[Sora]">
+  <!-- HEADER -->
+  <div class="flex justify-between mb-4">
+    <label>
+      Type de compte :
+      <select
+        class="border border-gray-200 bg-white px-3 py-2 w-fit rounded focus:outline-none"
+        (change)="filterByRole($event)"
+      >
+        <option value="Tous" selected>Tous</option>
+        <option value="Admin">Admin</option>
+        <option value="Secretaire">Secrétaire</option>
+        <option value="Division">Division</option>
+        <option value="Chef">Chef</option>
+      </select>
+    </label>
+
+    <div class="space-x-2">
+      <input
+        type="text"
+        placeholder="Rechercher..."
+        class="border border-gray-200 bg-white px-3 py-2 rounded w-1/2 focus:outline-none"
+        [(ngModel)]="searchTerm"
+      />
+
+      <button class="bg-blue-600 text-white px-4 py-2 rounded" (click)="openModalCreate()">
+        Créer un compte
+      </button>
+    </div>
+  </div>
+
+  <!-- TABLEAU DES COMPTES -->
+  <table class="w-full border-collapse">
+    <thead>
+      <tr class="bg-black text-white">
+        <th class="border border-gray-200 px-4 py-2">Matricule</th>
+        <th class="border border-gray-200 px-4 py-2">Nom/Prénom</th>
+        <th class="border border-gray-200 px-4 py-2">Fonction</th>
+        <th class="border border-gray-200 px-4 py-2">Email</th>
+        <th class="border border-gray-200 px-4 py-2">Statut</th>
+        <th class="border border-gray-200 px-4 py-2">Role</th>
+        <th class="border border-gray-200 px-4 py-2">Action</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white">
+      <tr *ngFor="let compte of filteredAccounts()" class="hover:bg-gray-50">
+        <td class="border border-gray-200 px-4 py-2">{{ compte.matricule }}</td>
+        <td class="border border-gray-200 px-4 py-2">{{ compte.nom }}</td>
+        <td class="border border-gray-200 px-4 py-2">{{ compte.fonction }}</td>
+        <td class="border border-gray-200 px-4 py-2 justify-items-center">
+          <div
+            *ngIf="compte.statutcompte === 'Actif'"
+            class="bg-blue-100 text-blue-600 px-4 py-2 rounded-full"
+          >
+            {{ compte.statutcompte }}
+          </div>
+          <div
+            *ngIf="compte.statutcompte === 'Inactif'"
+            class="bg-red-100 text-red-600 px-4 py-2 rounded-full"
+          >
+            {{ compte.statutcompte }}
+          </div>
+        </td>
+        <td class="border border-gray-200 px-4 py-2">{{ compte.email }}</td>
+        <td class="border border-gray-200 px-4 py-2">{{ compte.role }}</td>
+        <td class="border border-gray-200 px-4 py-2 text-center">
+          <button (click)="editAccount(compte)">
+            <mat-icon>edit_note</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL CRÉATION -->
+<div
+  *ngIf="showModalCreate()"
+  class="fixed inset-0 bg-black/40 flex items-center justify-center font-[Sora]"
+>
+  <div class="bg-white rounded-lg p-6 w-1/2 shadow-lg">
+    <h2 class="text-xl font-semibold mb-4">Créer un compte</h2>
+
+    <label class="block mb-2">
+      Matricule :
+      <input
+        type="text"
+        [(ngModel)]="newAccount().matricule"
+        class="border px-3 py-2 w-full rounded"
+      />
+    </label>
+
+    <label class="block mb-2">
+      Nom/Prénom :
+      <input type="text" [(ngModel)]="newAccount().nom" class="border px-3 py-2 w-full rounded" />
+    </label>
+
+    <label class="block mb-2">
+      Email :
+      <input
+        type="email"
+        [(ngModel)]="newAccount().email"
+        class="border px-3 py-2 w-full rounded"
+      />
+    </label>
+
+    <label class="block mb-2">
+      Fonction :
+      <select [(ngModel)]="newAccount().fonction" class="border px-3 py-2 w-full rounded">
+        <option value="" disabled selected>Choisir une fonction</option>
+        <option value="SECRETARIAT p.11">SECRETARIAT p.11</option>
+        <option value="CHEF SRB">CHEF SRB</option>
+        <option value="Cellule d'App et Coord">Cellulle d'App et Coord</option>
+        <option value="PRMP">PRMP</option>
+        <option value="BAAF">BAAF</option>
+        <option value="Cellule PERS">Cellule PERS</option>
+        <option value="Compta & Log">Compta & Log</option>
+        <option value="MEDECIN">MEDECIN</option>
+        <option value="Div.PE">Div.PE</option>
+        <option value="Bur.MTA">Bur.MTA</option>
+        <option value="Bur.LBA">Bur.LBA</option>
+        <option value="Garage Ad/tif">Garage Ad/tif</option>
+        <option value="DIV.Ex°B et RFM">DIV.Ex°B et RFM</option>
+        <option value="Bur Ex°B">Bur Ex°B</option>
+        <option value="Bur RFM">Bur RFM</option>
+        <option value="Div Fin Loc & EPN">Div Fin Loc & EPN</option>
+        <option value="Bureau Fin Loc">Bureau Fin Loc</option>
+        <option value="Bureau EPN">Bureau EPN</option>
+        <option value="CIR">CIR</option>
+        <option value="Bur F & A">Bur F & A</option>
+        <option value="Bur M">Bur M</option>
+        <option value="Autre">Autre</option>
+      </select>
+    </label>
+
+    <label class="block mb-2">
+      Rôle :
+      <select [(ngModel)]="newAccount().role" class="border px-3 py-2 w-full rounded">
+        <option value="" disabled selected>Choisir un rôle</option>
+        <option value="Admin">Admin</option>
+        <option value="Secrétaire">Secrétaire</option>
+        <option value="Division">Division</option>
+        <option value="Chef">Chef</option>
+      </select>
+    </label>
+
+    <div class="flex justify-end mt-4 gap-2">
+      <button class="px-4 py-2 rounded bg-gray-300" (click)="closeModalCreate()">Annuler</button>
+      <button class="px-4 py-2 rounded bg-blue-600 text-white" (click)="saveAccount()">
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MODIFICATION -->
+<div
+  *ngIf="showModalEdit()"
+  class="fixed inset-0 bg-black/40 flex items-center justify-center font-[Sora]"
+>
+  <div class="bg-white rounded-lg p-6 w-1/2 shadow-lg">
+    <h2 class="text-xl font-semibold mb-4">Modifier le compte</h2>
+
+    <label class="block mb-2">
+      Matricule :
+      <input
+        type="text"
+        [(ngModel)]="selectedAccount().matricule"
+        class="border px-3 py-2 w-full rounded"
+        readonly
+      />
+    </label>
+
+    <label class="block mb-2">
+      Nom/Prénom :
+      <input
+        type="text"
+        [(ngModel)]="selectedAccount().nom"
+        class="border px-3 py-2 w-full rounded"
+      />
+    </label>
+
+    <label class="block mb-2">
+      Email :
+      <input
+        type="email"
+        [(ngModel)]="selectedAccount().email"
+        class="border px-3 py-2 w-full rounded"
+      />
+    </label>
+
+    <label class="block mb-2">
+      Fonction :
+      <select [(ngModel)]="selectedAccount().fonction" class="border px-3 py-2 w-full rounded">
+        <option value="" disabled selected>Choisir une fonction</option>
+        <option value="SECRETARIAT p.11">SECRETARIAT p.11</option>
+        <option value="CHEF SRB">CHEF SRB</option>
+        <option value="Cellule d'App et Coord">Cellulle d'App et Coord</option>
+        <option value="PRMP">PRMP</option>
+        <option value="BAAF">BAAF</option>
+        <option value="Cellule PERS">Cellule PERS</option>
+        <option value="Compta & Log">Compta & Log</option>
+        <option value="MEDECIN">MEDECIN</option>
+        <option value="Div.PE">Div.PE</option>
+        <option value="Bur.MTA">Bur.MTA</option>
+        <option value="Bur.LBA">Bur.LBA</option>
+        <option value="Garage Ad/tif">Garage Ad/tif</option>
+        <option value="DIV.Ex°B et RFM">DIV.Ex°B et RFM</option>
+        <option value="Bur Ex°B">Bur Ex°B</option>
+        <option value="Bur RFM">Bur RFM</option>
+        <option value="Div Fin Loc & EPN">Div Fin Loc & EPN</option>
+        <option value="Bureau Fin Loc">Bureau Fin Loc</option>
+        <option value="Bureau EPN">Bureau EPN</option>
+        <option value="CIR">CIR</option>
+        <option value="Bur F & A">Bur F & A</option>
+        <option value="Bur M">Bur M</option>
+        <option value="Autre">Autre</option>
+      </select>
+    </label>
+
+    <label class="block mb-2">
+      Rôle :
+      <select [(ngModel)]="selectedAccount().role" class="border px-3 py-2 w-full rounded">
+        <option value="" disabled selected>Choisir un rôle</option>
+        <option value="Admin">Admin</option>
+        <option value="Secrétaire">Secrétaire</option>
+        <option value="Division">Division</option>
+        <option value="Chef">Chef</option>
+      </select>
+    </label>
+
+    <label class="block mb-2">
+      Statut du compte :
+      <select [(ngModel)]="selectedAccount().statutcompte" class="border px-3 py-2 w-full rounded">
+        <option value="Actif">Actif</option>
+        <option value="Inactif">Inactif</option>
+      </select>
+    </label>
+
+    <div class="flex justify-end mt-4 gap-2">
+      <button class="px-4 py-2 rounded bg-gray-300" (click)="closeModalEdit()">Annuler</button>
+      <button class="px-4 py-2 rounded bg-blue-600 text-white" (click)="saveAccount()">
+        Valider
+      </button>
+    </div>
+  </div>
+</div>

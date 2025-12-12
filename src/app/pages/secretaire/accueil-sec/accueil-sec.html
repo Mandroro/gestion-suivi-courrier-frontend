@@ -1,0 +1,95 @@
+<div class="p-6 font-[Sora]">
+  <div class="grid grid-cols-12 gap-4 mb-4">
+    <div class="col-span-4 bg-white p-4 rounded-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1>Courrier</h1>
+          <span>{{ dashboards().total }}</span>
+        </div>
+        <mat-icon>article</mat-icon>
+      </div>
+    </div>
+    <div class="col-span-4 bg-white p-4 rounded-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1>Traitement</h1>
+          <span>{{ dashboards().nonarchive }}</span>
+        </div>
+        <mat-icon>cached</mat-icon>
+      </div>
+    </div>
+    <div class="col-span-4 bg-white p-4 rounded-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1>Archive</h1>
+          <span>{{ dashboards().archive }}</span>
+        </div>
+        <mat-icon>archive</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-4">
+    <div class="flex items-center justify-between mb-2">
+      <h1>Historique sur les derniers traitements effectués</h1>
+      <button class="flex items-center cursor-pointer" routerLink="/secretaire/historique">
+        Afficher tous
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+    <table class="w-full border-collapse">
+      <thead>
+        <tr class="bg-black text-white">
+          <th class="border border-gray-200 px-4 py-2">ID</th>
+          <th class="border border-gray-200 px-4 py-2">Date</th>
+          <th class="border border-gray-200 px-4 py-2">Heure</th>
+          <th class="border border-gray-200 px-4 py-2">Type de courrier</th>
+          <th class="border border-gray-200 px-4 py-2">Destinataire</th>
+          <th class="border border-gray-200 px-4 py-2">Type d'observation</th>
+          <th class="border border-gray-200 px-4 py-2">Etat du courrier</th>
+          <th class="border border-gray-200 px-4 py-2">Etat d'archive</th>
+          <th class="border border-gray-200 px-4 py-2">Agent responsable</th>
+        </tr>
+      </thead>
+
+      <tbody class="bg-white">
+        <tr *ngFor="let t of traitements() | slice : 0 : 6">
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.idcourrier }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.datecourrier }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.heurecourrier }}</td>
+
+          <!-- TYPE COURRIER -->
+          <td class="border border-gray-200 px-4 py-2 justify-items-center">
+            <div class="px-4 py-2 rounded-full bg-gray-100 text-gray-600">
+              {{ t.courrier.typecourrier }}
+            </div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.typedestinataire }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ t.courrier.typeobservation }}</td>
+
+          <!-- ETAT COURRIER -->
+          <td class="border border-gray-200 px-4 py-2 justify-items-center">
+            <div
+              class="px-4 py-2 rounded-full"
+              [ngClass]="{
+                'bg-blue-100 text-blue-600': t.courrier.etatcourrier === 'En cours',
+                'bg-green-100 text-green-600': t.courrier.etatcourrier === 'Terminé'
+              }"
+            >
+              {{ t.courrier.etatcourrier }}
+            </div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2 justify-items-center">
+            <div class="px-4 py-2 rounded-full bg-purple-100 text-purple-600">Archivé</div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2">
+            {{ t.compte.nom }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

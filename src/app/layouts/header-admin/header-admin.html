@@ -1,0 +1,67 @@
+<div class="flex items-center justify-between font-[Sora] p-5 bg-white">
+  <h1 class="text-center text-2xl font-bold">CourriFlow</h1>
+
+  <ul class="flex items-center space-x-4">
+    <li>
+      <a
+        routerLink="/admin/accueil"
+        routerLinkActive
+        #rla1="routerLinkActive"
+        [routerLinkActiveOptions]="{ exact: true }"
+        [ngClass]="{
+          'border-b-2 border-blue-600 text-blue-600 font-semibold pb-1': rla1.isActive
+        }"
+        class="block hover:text-blue-300 text-sm cursor-pointer"
+      >
+        Accueil
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/admin/compte"
+        routerLinkActive
+        #rla2="routerLinkActive"
+        [ngClass]="{
+          'border-b-2 border-blue-600 text-blue-600 font-semibold pb-1': rla2.isActive
+        }"
+        class="block hover:text-blue-300 text-sm cursor-pointer"
+      >
+        Compte
+      </a>
+    </li>
+
+        <li>
+      <a
+        routerLink="/admin/historique"
+        routerLinkActive
+        #rla3="routerLinkActive"
+        [ngClass]="{
+          'border-b-2 border-blue-600 text-blue-600 font-semibold pb-1': rla3.isActive
+        }"
+        class="block hover:text-blue-300 text-sm cursor-pointer"
+      >
+        Historique
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/admin/parametre"
+        routerLinkActive
+        #rla4="routerLinkActive"
+        [ngClass]="{
+          'border-b-2 border-blue-600 text-blue-600 font-semibold pb-1': rla4.isActive
+        }"
+        class="block hover:text-blue-300 text-sm cursor-pointer"
+      >
+        Paramètre
+      </a>
+    </li>
+  </ul>
+</div>
+
+<main>
+  <ngx-sonner-toaster></ngx-sonner-toaster>
+  <router-outlet></router-outlet>
+</main>

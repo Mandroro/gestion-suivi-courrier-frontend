@@ -1,0 +1,34 @@
+<div class="p-6 font-[Sora]">
+  <!-- Tableau des courriers -->
+  <table class="w-full border-collapse">
+    <thead>
+      <tr class="bg-black text-white">
+        <th class="border border-gray-200 px-4 py-2">ID</th>
+        <th class="border border-gray-200 px-4 py-2">Date</th>
+        <th class="border border-gray-200 px-4 py-2">Heure</th>
+        <th class="border border-gray-200 px-4 py-2">Type de courrier</th>
+        <th class="border border-gray-200 px-4 py-2">Type d'observation</th>
+        <th class="border border-gray-200 px-4 py-2">Action</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white">
+      <tr *ngFor="let c of courriers()">
+        <td class="border border-gray-200 px-4 py-2">{{ c.idcourrier }}</td>
+        <td class="border border-gray-200 px-4 py-2">{{ c.datecourrier }}</td>
+        <td class="border border-gray-200 px-4 py-2">{{ c.heurecourrier }}</td>
+        <td class="border border-gray-200 px-4 py-2 justify-items-center">
+          <div class="bg-gray-100 text-gray-600 px-4 py-2 rounded-full">{{ c.typecourrier }}</div>
+        </td>
+        <td class="border border-gray-200 px-4 py-2">{{ c.typeobservation }}</td>
+        <td class="border border-gray-200 px-4 py-2 text-center">
+          <button class="cursor-pointer" (click)="modifierCourrier(c.idcourrier)">
+            <mat-icon>pending_actions</mat-icon>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="courriers().length === 0">
+        <td colspan="6" class="border border-gray-200 p-4 text-center">Aucun courrier à traiter</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

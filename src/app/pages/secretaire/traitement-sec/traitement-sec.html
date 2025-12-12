@@ -1,0 +1,50 @@
+<div class="p-6 font-[Sora]">
+  <table class="w-full border-collapse">
+    <thead>
+      <tr class="bg-black text-white">
+        <th class="border border-gray-200 px-4 py-2">Date</th>
+        <th class="border border-gray-200 px-4 py-2">Heure</th>
+        <th class="border border-gray-200 px-4 py-2">Type de courrier</th>
+        <th class="border border-gray-200 px-4 py-2">Destinataire</th>
+        <th class="border border-gray-200 px-4 py-2">Type d'observation</th>
+        <th class="border border-gray-200 px-4 py-2">Etat du courrier</th>
+        <th class="border border-gray-200 px-4 py-2">Etat d'archive</th>
+      </tr>
+    </thead>
+
+    <tbody class="bg-white">
+      <tr *ngFor="let t of traitements()">
+        <td class="border border-gray-200 px-4 py-2">{{ t.datecourrier }}</td>
+        <td class="border border-gray-200 px-4 py-2">{{ t.heurecourrier }}</td>
+
+        <!-- TYPE COURRIER -->
+        <td class="border border-gray-200 px-4 py-2 justify-items-center">
+          <div class="px-4 py-2 rounded-full bg-gray-100 text-gray-600">
+            {{ t.typecourrier }}
+          </div>
+        </td>
+
+        <td class="border border-gray-200 px-4 py-2">{{ t.typedestinataire }}</td>
+        <td class="border border-gray-200 px-4 py-2">{{ t.typeobservation }}</td>
+
+        <!-- ETAT COURRIER -->
+        <td class="border border-gray-200 px-4 py-2 justify-items-center">
+          <div
+            class="px-4 py-2 rounded-full"
+            [ngClass]="{
+              'bg-blue-100 text-blue-600': t.etatcourrier === 'En cours',
+              'bg-green-100 text-green-600': t.etatcourrier === 'Terminé'
+            }"
+          >
+            {{ t.etatcourrier }}
+          </div>
+        </td>
+        <td class="border border-gray-200 px-4 py-2 justify-items-center">
+          <div class="px-4 py-2 rounded-full bg-orange-100 text-orange-600">
+            Non archivé
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

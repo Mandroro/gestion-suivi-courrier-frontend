@@ -1,0 +1,67 @@
+<div class="p-6 font-[Sora]">
+  <div class="grid grid-cols-12 gap-4 mb-4">
+    <div class="col-span-4 bg-white p-4 rounded-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1>Compte actif</h1>
+          <span>{{dashboards().actif}}</span>
+        </div>
+        <mat-icon>person</mat-icon>
+      </div>
+    </div>
+    <div class="col-span-4 bg-white p-4 rounded-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1>Compte inactif</h1>
+          <span>{{dashboards().inactif}}</span>
+        </div>
+        <mat-icon>person_off</mat-icon>
+      </div>
+    </div>
+    <div class="col-span-4 bg-white p-4 rounded-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1>Compte existant</h1>
+          <span>{{dashboards().total}}</span>
+        </div>
+        <mat-icon>group</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-4">
+    <div class="flex items-center justify-between mb-2">
+        <h1>Historique sur les derniers authentification</h1>
+        <button class="flex items-center cursor-pointer" routerLink="/admin/historique">
+            Afficher tous
+            <mat-icon>chevron_right</mat-icon>
+        </button>
+    </div>
+  <table class="w-full border-collapse">
+    <thead>
+      <tr class="bg-black text-white">
+        <th class="border border-gray-200 px-4 py-2">Matricule</th>
+        <th class="border border-gray-200 px-4 py-2">Nom/Prénom</th>
+        <th class="border border-gray-200 px-4 py-2">Fonction</th>
+        <th class="border border-gray-200 px-4 py-2">Email</th>
+        <th class="border border-gray-200 px-4 py-2">Type de compte</th>
+        <th class="border border-gray-200 px-4 py-2">Connexion</th>
+        <th class="border border-gray-200 px-4 py-2">Déconnexion</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white">
+      <tr *ngFor="let t of historiques() | slice : 0 : 6">
+        <td class="border border-gray-200 px-4 py-2">{{t.compte.matricule}}</td>
+        <td class="border border-gray-200 px-4 py-2">{{t.compte.nom}}</td>
+        <td class="border border-gray-200 px-4 py-2">{{t.compte.fonction}}</td>
+        <td class="border border-gray-200 px-4 py-2">{{t.compte.email}}</td>
+        <td class="border border-gray-200 px-4 py-2 justify-items-center">
+          <div class="bg-emerald-100 text-emerald-600 px-4 py-2 rounded-full">{{t.compte.role}}</div>
+        </td>
+        <td class="border border-gray-200 px-4 py-2">{{t.dateconnexion}}</td>
+        <td class="border border-gray-200 px-4 py-2">{{t.datedeconnexion}}</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>

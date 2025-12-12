@@ -1,0 +1,222 @@
+<div class="p-6 font-[Sora]">
+  <!-- HEADER -->
+  <div class="flex justify-between mb-4">
+    <label>
+      Type de courrier :
+      <select
+        class="border border-gray-200 bg-white px-3 py-2 w-fit rounded focus:outline-none"
+        [ngModel]="filterType()"
+        (ngModelChange)="filterType.set($event)"
+      >
+        <option value="Tous" selected>Tous</option>
+        <option value="Arrivé">Arrivé</option>
+        <option value="Départ">Départ</option>
+      </select>
+    </label>
+
+    <div class="space-x-2 flex-1 flex justify-end items-center">
+      <input
+        type="text"
+        placeholder="Nom du destinataire..."
+        class="border border-gray-200 bg-white px-3 py-2 rounded w-1/4 focus:outline-none"
+        [(ngModel)]="searchTerm"
+      />
+
+      <button class="bg-blue-600 text-white px-4 py-2 rounded" (click)="openModal()">
+        Nouveau courrier
+      </button>
+    </div>
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="max-h-[412px] overflow-y-auto border border-gray-300 rounded-lg">
+    <table class="w-full border-collapse">
+      <thead class="sticky top-0 bg-black text-white z-10">
+        <tr>
+          <th class="border border-gray-200 px-4 py-2">ID</th>
+          <th class="border border-gray-200 px-4 py-2">Date</th>
+          <th class="border border-gray-200 px-4 py-2">Heure</th>
+          <th class="border border-gray-200 px-4 py-2">Type de courrier</th>
+          <th class="border border-gray-200 px-4 py-2">Destinataire</th>
+          <th class="border border-gray-200 px-4 py-2">Type d'observation</th>
+          <th class="border border-gray-200 px-4 py-2">Etat</th>
+          <th class="border border-gray-200 px-4 py-2">Action</th>
+        </tr>
+      </thead>
+
+      <tbody class="bg-white">
+        <tr *ngFor="let courrier of filteredCourriers()" class="hover:bg-gray-50">
+          <td class="border border-gray-200 px-4 py-2">{{ courrier.idcourrier }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ courrier.datecourrier }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ courrier.heurecourrier }}</td>
+
+          <td class="border border-gray-200 px-4 py-2">
+            <div class="bg-gray-100 text-gray-600 px-4 py-1 rounded-full">
+              {{ courrier.typecourrier }}
+            </div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2">{{ courrier.typedestinataire }}</td>
+          <td class="border border-gray-200 px-4 py-2">{{ courrier.typeobservation }}</td>
+
+          <td class="border border-gray-200 px-4 py-2">
+            <div
+              *ngIf="courrier.etatcourrier === 'En cours'"
+              class="bg-blue-100 text-blue-600 px-4 py-1 rounded-full"
+            >
+              En cours
+            </div>
+            <div
+              *ngIf="courrier.etatcourrier === 'Terminé'"
+              class="bg-emerald-100 text-emerald-600 px-4 py-1 rounded-full"
+            >
+              Terminé
+            </div>
+          </td>
+
+          <td class="border border-gray-200 px-4 py-2">
+            <div class="flex space-x-2">
+              <!-- ARCHIVER -->
+              <button
+                *ngIf="courrier.etatcourrier === 'Terminé' && courrier.etatarchive === 0"
+                class="p-2 cursor-pointer"
+                (click)="archiverCourrier(courrier.idcourrier)"
+              >
+                <mat-icon>archive</mat-icon>
+              </button>
+
+              <!-- SUPPRIMER -->
+              <button class="p-2 cursor-pointer" (click)="supprimerCourrier(courrier.idcourrier)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredCourriers().length === 0">
+          <td colspan="7" class="border border-gray-200 p-4 text-center">Aucun courrier trouvé</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div
+  *ngIf="showModal()"
+  class="fixed inset-0 bg-black/40 flex items-center justify-center font-[Sora] z-50"
+>
+  <div class="bg-white rounded-lg p-6 w-1/2 shadow-lg">
+    <h2 class="text-xl font-semibold mb-4">Enregistrement d'un courrier</h2>
+
+    <label class="block mb-2">
+      ID Courrier :
+      <input
+        type="number"
+        class="border border-gray-200 bg-white focus:outline-none px-3 py-2 w-full rounded"
+        [(ngModel)]="newCourrier().idcourrier"
+      />
+    </label>
+
+    <label class="block mb-2">
+      Date :
+      <input
+        type="date"
+        class="border border-gray-200 bg-white focus:outline-none px-3 py-2 w-full rounded"
+        [(ngModel)]="newCourrier().datecourrier"
+      />
+    </label>
+
+    <label class="block mb-2">
+      Heure :
+      <input
+        type="time"
+        class="border border-gray-200 bg-white focus:outline-none px-3 py-2 w-full rounded"
+        [(ngModel)]="newCourrier().heurecourrier"
+      />
+    </label>
+
+    <label class="block mb-2">
+      Type de courrier :
+      <select
+        type="text"
+        class="border border-gray-200 bg-white px-3 py-2 w-full rounded focus:outline-none"
+        [(ngModel)]="newCourrier().typecourrier"
+      >
+        <option value="" disabled selected>Choisir un type de courrier</option>
+        <option value="Arrivé">Arrivé</option>
+        <option value="Départ">Départ</option>
+      </select>
+    </label>
+
+    <label class="block mb-2">
+      Destinataire :
+      <select
+        type="text"
+        class="border border-gray-200 bg-white px-3 py-2 w-full rounded focus:outline-none"
+        [(ngModel)]="newCourrier().typedestinataire"
+      >
+        <option value="" disabled selected>Choisir un destinataire</option>
+        <option value="SECRETARIAT p.11">SECRETARIAT p.11</option>
+        <option value="CHEF SRB">CHEF SRB</option>
+        <option value="Cellule d'App et Coord">Cellule d'App et Coord</option>
+        <option value="PRMP">PRMP</option>
+        <option value="BAAF">BAAF</option>
+        <option value="Cellule PERS">Cellule PERS</option>
+        <option value="Compta & Log">Compta & Log</option>
+        <option value="MEDECIN">MEDECIN</option>
+        <option value="Div.PE">Div.PE</option>
+        <option value="Bur.MTA">Bur.MTA</option>
+        <option value="Bur.LBA">Bur.LBA</option>
+        <option value="Garage Ad/tif">Garage Ad/tif</option>
+        <option value="DIV.Ex°B et RFM">DIV.Ex°B et RFM</option>
+        <option value="Bur Ex°B">Bur Ex°B</option>
+        <option value="Bur RFM">Bur RFM</option>
+        <option value="Div Fin Loc & EPN">Div Fin Loc & EPN</option>
+        <option value="Bureau Fin Loc">Bureau Fin Loc</option>
+        <option value="Bureau EPN">Bureau EPN</option>
+        <option value="CIR">CIR</option>
+        <option value="Bur F & A">Bur F & A</option>
+        <option value="Bur M">Bur M</option>
+      </select>
+    </label>
+
+    <label class="block mb-2">
+      Type d'observation :
+      <select
+        type="text"
+        class="border border-gray-200 bg-white px-3 py-2 w-full rounded focus:outline-none"
+        [(ngModel)]="newCourrier().typeobservation"
+      >
+        <option value="" disabled selected>Choisir le type d'observation</option>
+        <option value="POUR LECTURE TOURNANTE">POUR LECTURE TOURNANTE</option>
+        <option value="POUR AVIS">POUR AVIS</option>
+        <option value="POUR CLASSEMENT AUX DOSSIERS">POUR CLASSEMENT AUX DOSSIERS</option>
+        <option value="POUR LA SUITE A DONNER">POUR LA SUITE A DONNER</option>
+        <option value="POUR PROCEDURE A SUIVRE">POUR PROCEDURE A SUIVRE</option>
+        <option value="POUR INSTRUCTION PERMANENTE">POUR INSTRUCTION PERMANENTE</option>
+        <option value="POUR ATTRIBUTION">POUR ATTRIBUTION</option>
+        <option value="POUR INFORMATION">POUR INFORMATION</option>
+        <option value="POUR CLASSEMENT ET SUIVI DE L'EXECUTION">
+          POUR CLASSEMENT ET SUIVI DE L'EXECUTION
+        </option>
+        <option value="POUR NOTIFICATION A L'INTERESSE">POUR NOTIFICATION A L'INTERESSE</option>
+        <option value="POUR ETUDE ET M'EN PARLER">POUR ETUDE ET M'EN PARLER</option>
+        <option value="M'EN PARLER AU TELEPHONE">M'EN PARLER AU TELEPHONE</option>
+        <option value="ME RENDRE COMPTE">ME RENDRE COMPTE</option>
+        <option value="ME RAPPELLER">ME RAPPELLER</option>
+        <option value="POUR AFFICHAGE">POUR AFFICHAGE</option>
+        <option value="GARDER EN INSTANCE">GARDER EN INSTANCE</option>
+        <option value="VENIR M'EN PARLER">VENIR M'EN PARLER</option>
+        <option value="DOSSIERS TRES IMPORTANT">DOSSIERS TRES IMPORTANT</option>
+      </select>
+    </label>
+
+    <div class="flex justify-end mt-4 gap-2">
+      <button class="px-4 py-2 rounded bg-gray-300" (click)="closeModal()">Annuler</button>
+      <button class="px-4 py-2 rounded bg-blue-600 text-white" (click)="saveCourrier()">
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</div>

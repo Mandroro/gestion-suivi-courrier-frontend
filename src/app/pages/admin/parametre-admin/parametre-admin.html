@@ -1,0 +1,48 @@
+<div class="p-6 font-[Sora]" *ngIf="user">
+  <div class="bg-white p-4 rounded-md mb-3">
+    <h1 class="font-bold uppercase mb-3">Information à propos du profil</h1>
+    <div class="flex items-center space-x-2 mb-3">
+      <label class="w-full">
+        Matricule
+        <input type="text" class="border border-gray-200 bg-gray-100 px-3 py-2 w-full rounded" [(ngModel)]="user().matricule" readonly />
+      </label>
+      <label class="w-full">
+        Fonction
+        <input type="text" class="border border-gray-200 bg-gray-100 px-3 py-2 w-full rounded" [(ngModel)]="user().fonction" readonly />
+      </label>
+      <label class="w-full">
+        Type de compte
+        <input type="text" class="border border-gray-200 bg-gray-100 px-3 py-2 w-full rounded" [(ngModel)]="user().role" readonly />
+      </label>
+    </div>
+
+    <div class="flex items-center space-x-2 mb-3">
+      <label class="w-full">
+        Nom/Prénom
+        <input type="text" class="border border-gray-200 bg-white px-3 py-2 w-full rounded" [(ngModel)]="user().nom" placeholder="Nom/Prénom..." />
+      </label>
+      <label class="w-full">
+        Email
+        <input type="text" class="border border-gray-200 bg-white px-3 py-2 w-full rounded" [(ngModel)]="user().email" placeholder="Email..." />
+      </label>
+    </div>
+
+    <button class="bg-emerald-400 text-white text-sm p-2 rounded-md" (click)="updateInfo()">Mettre à jour les informations</button>
+  </div>
+
+  <div class="bg-white p-4 rounded-md mb-3">
+    <h1 class="font-bold uppercase mb-3">Changement de mot de passe</h1>
+    <div class="flex items-center space-x-2 mb-3">
+      <label class="w-full">
+        Nouveau mot de passe
+        <input type="password" class="border border-gray-200 bg-white px-3 py-2 w-full rounded"         [ngModel]="newPassword()"
+        (ngModelChange)="newPassword.set($event)" placeholder="Nouveau mot de passe..." />
+      </label>
+    </div>
+    <button class="bg-emerald-400 text-white text-sm p-2 rounded-md" (click)="changePassword()">Changer le mot de passe</button>
+  </div>
+
+  <div class="text-end">
+    <button class="bg-red-400 text-white p-2 text-sm rounded-md cursor-pointer" (click)="logout()">Se déconnecter</button>
+  </div>
+</div>
